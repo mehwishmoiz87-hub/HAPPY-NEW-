@@ -1,86 +1,4 @@
-import streamlit as st
-
-# Page configuration
-st.set_page_config(
-    page_title="For Ms. Khalida",
-    page_icon="🎉",
-)
-
-# Styling for pink/white theme and heart balloons
-st.markdown(
-    """
-    <style>
-    .stApp {
-        background-color: #FFF0F5;
-        color: #333333;
-    }
-    .custom-card {
-        background-color: #FFFFFF;
-        padding: 25px;
-        border-radius: 15px;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        border: 2px solid #FFC0CB;
-        margin-bottom: 20px;
-    }
-    .title-text {
-        color: #D946EF;
-        text-align: center;
-        font-size: 36px;
-        font-weight: bold;
-    }
-    .heart-btn {
-        background-color: #FF66B2;
-        color: white;
-        font-size: 24px;
-        font-weight: bold;
-        border: none;
-        border-radius: 50%;
-        width: 120px;
-        height: 120px;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        transition: transform 0.2s;
-        margin: 10px;
-    }
-    .heart-btn:hover {
-        transform: scale(1.1);
-        background-color: #FF3385;
-    }
-    .wish-box {
-        background-color: #FFE6F2;
-        padding: 15px;
-        border-radius: 10px;
-        border-left: 5px solid #FF3385;
-        margin-top: 10px;
-        font-size: 18px;
-        font-weight: bold;
-        color: #333333;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
-# Manage app state
-if "step" not in st.session_state:
-    st.session_state.step = "passcode"
-if "wishes" not in st.session_state:
-    st.session_state.wishes = {
-        "wish1": False,
-        "wish2": False,
-        "wish3": False,
-    }
-if "show_letter" not in st.session_state:
-    st.session_state.show_letter = False
-
-st.markdown(
-    '<p class="title-text">For Ms. Khalida</p>',
-    unsafe_allow_html=True,
-)
-
-# Step 1: Passcode
+import streamlit as # Step 1: Passcode
 if st.session_state.step == "passcode":
     st.subheader("🔒 Security Access")
     passcode = st.text_input(
@@ -184,3 +102,4 @@ elif st.session_state.step == "celebrate":
         st.rerun()
 
     st.markdown("</div>", unsafe_allow_html=True)
+
