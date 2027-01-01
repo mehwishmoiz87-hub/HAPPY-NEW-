@@ -1,64 +1,83 @@
 import streamlit as st
 
-st.set_page_config(page_title="Happy New Year 2027", page_icon="🎉")
+# Session state to manage the step-by-step flow
+if "step" not in st.session_state:
+    st.session_state.step = "passcode"
+if "hearts_popped" not in st.session_state:
+    st.session_state.hearts_popped = 0
 
-st.markdown(
-    """
-    <style>
-    .title {
-        font-family: 'Arial Black', sans-serif;
-        color: #FF4B4B;
-        text-align: center;
-        font-size: 32px;
-    }
-    .subtitle {
-        text-align: center;
-        font-size: 18px;
-        color: #555555;
-    }
-    .card {
-        background-color: #F8F9FA;
-        padding: 20px;
-        border-radius: 10px;
-        border-left: 5px solid #FF4B4B;
-        margin-bottom: 20px;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+# Step 1: Passcode
+if st.session_state.step == "passcode":
+    st.title("🔒 Security Access")
+    passcode = st.text_input(
+        "Enter Passcode to Continue", type="password"
+    )
+    if st.button("Continue"):
+        if passcode == "2648":
+            st.session_state.step = "hearts"
+            st.rerun()
+        else:
+            st.error("Invalid passcode. Try 2648.")
 
-if "authenticated" not in st.session_state:
-    st.session_state.authenticated = False
+# Step 2: Interactive Hearts/Balloons
+elif st.session_state.step == "hearts":
+    st.title("❤️ Pop the Hearts for Wishes!")
+    st.write("Click on the hearts below to unlock your wishes.")
 
-st.sidebar.title("Security")
-passcode_input = st.sidebar.text_input(
-    "Enter Passcode to Unlock App", type="password"
-)
+    col1, col2, col3 = st.columns(3)
 
-if passcode_input == "2648":
-    st.session_state.authenticated = True
+    if (
+        col1.button("❤️ Wish 1")
+        and st.session_state.hearts_popped < 3
+    ):
+        st.session_state.hearts_popped += 1
+        st.write("✨ Wish 1: May this year bring you endless joy!")
+    if (
+        col2.button("❤️ Wish 2")
+        and st.session_state.hearts_popped < 3
+    ):
+        st.session_state.hearts_popped += 1
+        st.write("✨ Wish 2: Health and happiness to you always.")
+    if (
+        col3.button("❤️ Wish 3")
+        and st.session_state.hearts_popped < 3
+    ):
+        st.session_state.hearts_popped += 1
+        st.write(
+            "✨ Wish 3: Success in every step you take."
+        )
 
-if st.session_state.authenticated:
-    st.markdown('<div class="title">🎉 Happy New Year 2027 🎉</div>', unsafe_allow_html=True)
-    st.markdown('<div class="subtitle">A special tribute to our respected teacher</div>', unsafe_allow_html=True)
+    if st.session_state.hearts_popped == 3:
+        if st.button("Continue to Letter"):
+            st.session_state.step = "letter"
+            st.rerun()
 
-    st.write("---")
+# Step 3: Letter for Teacher
+elif st.session_state.step == "letter":
+    st.title("💌 A Special Letter")
+    st.write("Click below to open the letter.")
 
-    st.markdown('<div class="card"><h3>🌟 A Message of Gratitude</h3><p>Thank you for your endless patience, guidance, and wisdom. You have shaped our minds and inspired our futures.</p></div>', unsafe_allow_html=True)
+    if st.button("Open Letter"):
+        st.markdown("""
+        ### Dear Ms. Khalida,
+        
+        You are the best teacher. Thank you for your guidance, patience, and inspiration. 
+        
+        Wishing you a very Happy New Year 2027!
+        """)
+        if st.button("Continue to Celebration"):
+            st.session_state.step = "celebrate"
+            st.rerun()
 
-    st.markdown('<div class="card"><h3>💡 Inspiration</h3><p>Your dedication goes beyond textbooks. You teach us how to think, dream, and succeed.</p></div>', unsafe_allow_html=True)
-
-    st.markdown('<div class="card"><h3>🎊 Best Wishes</h3><p>May the year 2027 bring you immense joy, good health, and success in all your endeavors.</p></div>', unsafe_allow_html=True)
-
-    if st.button("Celebrate!"):
-        st.balloons()
-        st.success("Wishing you a wonderful year ahead!")
-
-    if st.sidebar.button("Lock App"):
-        st.session_state.authenticated = False
+# Step 4: Celebration
+elif st.session_state.step == "celebrate":
+    st.title("🎉 Happy New Year 2027! 🎉")
+    st.balloons()  # Simulating fireworks/celebration
+    st.write(
+        "Wishing you a year full of joy, success, and celebration!"
+    )
+    if st.button("Restart"):
+        st.session_state.step = "passcode"
+        st.session_state.hearts_popped = 0
         st.rerun()
-
-else:
-    st.warning("Please enter the correct passcode in the sidebar to view the greeting card.")
-  
+        
