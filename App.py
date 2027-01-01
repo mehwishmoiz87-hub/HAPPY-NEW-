@@ -1,4 +1,5 @@
-import streamlit as # Step 1: Passcode
+import streamlit as st
+# Step 1: Passcode
 if st.session_state.step == "passcode":
     st.subheader("🔒 Security Access")
     passcode = st.text_input(
@@ -23,7 +24,8 @@ elif st.session_state.step == "hearts":
 
     with col1:
         if st.button("🎈\nWish 1", key="w1"):
-            st.session_state.wishes["wish1"] = True
+        
+        st.session_state.wishes["wish1"] = True
 
     with col2:
         if st.button("🎈\nWish 2", key="w2"):
@@ -102,4 +104,3 @@ elif st.session_state.step == "celebrate":
         st.rerun()
 
     st.markdown("</div>", unsafe_allow_html=True)
-
